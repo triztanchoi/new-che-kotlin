@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cheanelle's Web-Things Archive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<link rel="stylesheet" href="christmas.css">
+<style>
+  /* The bouquet is the one thing that moves: it opens once on load. */
+  .bouquet{
+    width:min(290px,70vw);
+    height:auto;
+    display:block;
+    margin:0 auto 10px;
+    overflow:visible;
+  }
+  .bloom{
+    transform-box:fill-box;
+    transform-origin:center;
+    animation:open 2.4s cubic-bezier(.2,.7,.2,1) both;
+  }
+  .bud-l, .bud-r{
+    transform-box:fill-box;
+    transform-origin:50% 100%;
+    animation:sway 2.4s cubic-bezier(.2,.7,.2,1) both;
+  }
+  .bud-l{--from:6deg;}
+  .bud-r{--from:-6deg;}
+  @keyframes open{
+    from{transform:scale(.35) rotate(-40deg); opacity:0;}
+    55%{opacity:1;}
+    to{transform:scale(1) rotate(0); opacity:1;}
+  }
+  @keyframes sway{
+    from{transform:rotate(var(--from)); opacity:.0;}
+    to{transform:rotate(0); opacity:1;}
+  }
+
+  .plates{
+    display:grid;
+    grid-template-columns:repeat(3, minmax(0, 272px));
+    justify-content:center;
+    gap:28px;
+    width:100%;
+    max-width:1020px;
+    margin:0 auto;
+    align-items:stretch;
+  }
+  .plate{
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+    padding:28px 22px 24px;
+    color:inherit;
+    text-decoration:none;
+    background:var(--panel);
+    border:1px solid var(--gold-dim);
+    border-radius:136px 136px 4px 4px;
+    transition:border-color .25s ease, background-color .25s ease;
+  }
+  .plate::before{
+    content:"";
+    position:absolute; inset:7px;
+    border:1px solid var(--gold-dim);
+    border-radius:129px 129px 2px 2px;
+    opacity:.45;
+    pointer-events:none;
+    transition:opacity .25s ease, border-color .25s ease;
+  }
+  .plate:nth-child(2){transform:translateY(-26px);}
+  .plate:hover, .plate:focus-visible{border-color:var(--pollen); background:#263a2f;}
+  .plate:hover::before, .plate:focus-visible::before{border-color:var(--pollen); opacity:.7;}
+
+  .art{
+    width:100%;
+    height:140px;
+    display:flex;
+    align-items:flex-end;
+    justify-content:center;
+    margin-bottom:20px;
+  }
+  .art svg{height:100%; width:auto; overflow:visible;}
+  .art.wide svg{height:auto; width:132px; align-self:center;}
+
+  .plate h2{
+    font-family:var(--display);
+    font-weight:400;
+    font-size:22px;
+    line-height:1.12;
+    margin:0 0 8px;
+    color:var(--petal);
+  }
+  .plate p{
+    margin:0 0 16px;
+    font-size:17px;
+    color:var(--text-soft);
+    max-width:24ch;
+  }
+  .state{
+    margin-top:auto;
+    font-style:italic;
+    font-size:16px;
+    color:var(--gold);
+    border-top:1px solid var(--gold-dim);
+    padding-top:10px;
+    width:100%;
+  }
+
+  @media (max-width:980px){
+    .plates{grid-template-columns:minmax(0, 320px); gap:30px;}
+    .plate:nth-child(2){transform:none;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .bloom, .bud-l, .bud-r{animation:none;}
+    .plate, .plate::before{transition:none;}
+  }
+
+  /* ---- Christmas ---- */
+  .bouquet-wrap{position:relative; width:min(290px,70vw); margin:0 auto;}
+  .bouquet-wrap .bouquet{width:100%;}
+  .pt{position:absolute; bottom:4px; width:clamp(58px,17vw,92px); height:auto; filter:drop-shadow(0 3px 6px rgba(0,0,0,.35));}
+  .pt.l{left:clamp(-44px,-3vw,-12px); transform:rotate(-12deg);}
+  .pt.r{right:clamp(-44px,-3vw,-12px); transform:rotate(14deg) scaleX(-1);}
+  .eyebrow{
+    font-family:var(--display); font-style:italic; font-size:clamp(16px,2.4vw,20px);
+    letter-spacing:.14em; color:var(--gold); margin:0 0 8px; text-align:center;
+  }
+
+  .countdown{width:100%; max-width:1020px; margin:64px auto 0; text-align:center;}
+  .countdown h2{font-family:var(--display); font-weight:400; font-size:clamp(26px,4.4vw,38px); margin:0 0 6px; color:var(--petal);}
+  .countdown .sub{margin-bottom:10px;}
+  .cd-left{font-family:var(--display); color:var(--gold); font-size:18px; margin:0 0 26px;}
+  .envelopes{
+    display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:18px;
+    max-width:760px; margin:0 auto;
+  }
+  .env{
+    position:relative; background:none; border:0; padding:0; cursor:pointer; color:inherit;
+    font:inherit; text-align:center; transition:transform .2s ease;
+  }
+  .env svg{width:100%; height:auto; display:block; overflow:visible;}
+  .env .e-body{fill:#F1E8E3; stroke:var(--gold); stroke-width:1.4;}
+  .env .e-flap{fill:#E3D3CF; stroke:var(--gold); stroke-width:1.2; stroke-linejoin:round;}
+  .env .e-seal{fill:#A62B33; stroke:var(--gold); stroke-width:1.2;}
+  .env .e-num{fill:#F1E8E3; font-family:var(--display); font-size:15px; text-anchor:middle; dominant-baseline:central;}
+  .env .e-date{display:block; margin-top:6px; font-size:16px; font-style:italic; color:var(--text-soft);}
+  .env:hover:not(.locked), .env:focus-visible:not(.locked){transform:translateY(-4px) rotate(-1.5deg);}
+  .env.locked{cursor:not-allowed;}
+  .env.locked .e-body{fill:var(--panel); stroke:var(--gold-dim); stroke-dasharray:4 4;}
+  .env.locked .e-flap{fill:#1d2e25; stroke:var(--gold-dim);}
+  .env.locked .e-seal{fill:#2c4034; stroke:var(--gold-dim);}
+  .env.locked .e-num{fill:var(--gold-dim);}
+  .env.read .e-seal{fill:var(--leaf);}
+  .env.today .e-body{animation:glow 2.2s ease-in-out infinite;}
+  .env.today .e-date{color:var(--pollen); font-style:normal;}
+  .env.big .e-body{fill:#F6E6B6;}
+  .env.shake{animation:shake .35s;}
+  @keyframes glow{0%,100%{filter:drop-shadow(0 0 0 rgba(227,155,45,0));} 50%{filter:drop-shadow(0 0 12px rgba(227,155,45,.85));}}
+  @keyframes shake{25%{transform:translateX(-5px);} 75%{transform:translateX(5px);}}
+  .cd-status{min-height:26px; margin:22px 0 0; font-style:italic; color:var(--gold);}
+
+  .xm{
+    position:fixed; inset:0; z-index:30; display:none; place-items:center; padding:20px;
+    background:rgba(10,18,14,.82);
+  }
+  .xm.show{display:grid;}
+  .xm-card{
+    position:relative; width:min(460px,100%); max-height:90vh; overflow:auto;
+    padding:36px 30px 30px; text-align:center;
+    background:var(--panel); border:1px solid var(--gold-dim); border-radius:3px;
+    animation:rise .35s ease both;
+  }
+  .xm-card::before{content:""; position:absolute; inset:6px; border:1px solid var(--gold-dim); opacity:.5; pointer-events:none;}
+  .xm-card .xm-day{font-size:14px; letter-spacing:.2em; text-transform:uppercase; color:var(--gold); margin:0 0 6px;}
+  .xm-card h3{font-family:var(--display); font-weight:400; font-size:28px; margin:0 0 14px; color:var(--petal);}
+  .xm-card p{font-size:19px; line-height:1.6; margin:0 0 22px; color:var(--text);}
+  .xm-close{
+    font-family:var(--display); font-size:16px; padding:10px 24px; cursor:pointer;
+    color:var(--ground); background:var(--gold); border:1px solid var(--gold); border-radius:999px;
+  }
+  .xm-close:hover{background:var(--pollen); border-color:var(--pollen);}
+  @keyframes rise{from{opacity:0; transform:translateY(14px) scale(.97);} to{opacity:1; transform:none;}}
+
+  @media (max-width:640px){ .envelopes{grid-template-columns:repeat(2, minmax(0,1fr)); max-width:340px;} }
+  @media (prefers-reduced-motion: reduce){ .env.today .e-body, .xm-card, .env.shake{animation:none;} .env{transition:none;} }
+</style>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1B2A23">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+</head>
+<body>
+<main class="page">
+
+  <p class="eyebrow">&#10022; Merry Christmas &#10022;</p>
+  <div class="bouquet-wrap">
+  <svg class="pt l poinsettia" viewBox="-60 -60 120 120" aria-hidden="true"><use href="#poinsettia" width="120" height="120" x="-60" y="-60"/></svg>
+  <svg class="pt r poinsettia" viewBox="-60 -60 120 120" aria-hidden="true"><use href="#poinsettia" width="120" height="120" x="-60" y="-60"/></svg>
+  <svg class="bouquet" viewBox="0 0 400 320" role="img" aria-label="A lily in bloom between two buds">
+    <g class="bud-l">
+      <use href="#lily-bud" width="96" height="185" transform="translate(200 312) rotate(-34) translate(-48 -183)"/>
+    </g>
+    <g class="bud-r">
+      <use href="#lily-bud" width="96" height="185" transform="translate(200 312) rotate(34) translate(-48 -183)"/>
+    </g>
+    <path class="l-stem" d="M200 168 C207 214 193 266 200 314"/>
+    <path class="l-leaf" d="M200 258 C170 254 150 238 144 214 C168 222 190 238 200 258Z"/>
+    <g class="bloom">
+      <use href="#lily-open" x="106" y="0" width="188" height="188"/>
+    </g>
+  </svg>
+  </div>
+
+  <h1> cheanelle's web-things archive!!</h1>
+  <p class="sub">Click the website and it will take you there:</p>
+
+  <nav class="plates" aria-label="Projects">
+
+    <a class="plate" href="sol-and-chippy/">
+      <div class="art">
+        <svg viewBox="0 0 84 162" aria-hidden="true"><use href="#lily-bud" width="84" height="162"/></svg>
+      </div>
+      <h2>Adventures of Sol and Chippy</h2>
+      <p>Download the game here!!</p>
+      <span class="state">GOODLUCK :))</span>
+    </a>
+
+    <a class="plate" href="soi-message-board/">
+      <div class="art wide">
+        <svg viewBox="0 0 176 176" aria-hidden="true"><use href="#lily-open" width="176" height="176"/></svg>
+      </div>
+      <h2>Soi's Message Board</h2>
+      <p>My old message board</p>
+      <span class="state">Enjoy Reading!</span>
+    </a>
+
+    <a class="plate sketch" href="map-of-meanings/">
+      <div class="art wide">
+        <svg viewBox="0 0 176 176" aria-hidden="true"><use href="#lily-open" width="176" height="176"/></svg>
+      </div>
+      <h2>Map of You</h2>
+      <p>I solemnly swear that...</p>
+      <span class="state">I love you <3 </span>
+    </a>
+
+  </nav>
+
+  <section class="countdown" aria-labelledby="cd-title">
+    <h2 id="cd-title">Eight days to Christmas</h2>
+    <p class="sub">One little envelope opens every day. Come back tomorrow for the next one.</p>
+    <p class="cd-left" id="cd-left"></p>
+    <div class="envelopes" id="envelopes"></div>
+    <p class="cd-status" id="cd-status" aria-live="polite"></p>
+  </section>
+
+  <div class="xm" id="xm" role="dialog" aria-modal="true" aria-labelledby="xm-title">
+    <div class="xm-card">
+      <p class="xm-day" id="xm-day"></p>
+      <h3 id="xm-title"></h3>
+      <p id="xm-text"></p>
+      <button class="xm-close" id="xm-close" type="button">Fold it away</button>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="rule" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 C8 8 8 14 12 20 C16 14 16 8 12 3Z"/><path d="M12 20 C8 17 5 13 4 9 C8 10 11 13 12 20Z"/><path d="M12 20 C16 17 19 13 20 9 C16 10 13 13 12 20Z"/></svg>
+    </div>
+  </div>
+
+</main>
+<script src="christmas.js"></script>
+<script>
+/* ======== EDIT THESE: one note per day, Dec 18 to Dec 25. ========
+   Change the words between the quotes, then push to GitHub. Don't remove the quotes or commas. */
+var FIRST_DAY = 18; // the first envelope opens on Dec 18
+var NOTES = [
+  { title: "It begins",          text: "Hi mahal ko! From today until Christmas, a little envelope opens for you every day. Day 1 is just a hello: you make this season feel warmer for me. I love you." },
+  { title: "A little wish",      text: "My wish list this year is short: more laughs with you, more quiet moments, and more of your smile. That's already everything I want." },
+  { title: "Take a tiny break",  text: "Take a break today. Drink something warm, play a Christmas song you like, and tell me about it later. I want to hear everything." },
+  { title: "The brightest thing", text: "Christmas lights are pretty, but you're still the brightest thing around. Okay that was cheesy, pero totoo." },
+  { title: "A promise",          text: "I promise to keep being kind to you, to keep listening, and to keep choosing you every season, not just this one." },
+  { title: "Almost there",       text: "Two more sleeps! Whatever happens this Christmas, I hope you feel loved, rested and so cared for." },
+  { title: "Christmas Eve",      text: "Tonight, wherever you are, I'm thinking of you. Make a wish when you see the first star. I already know what mine is." },
+  { title: "Merry Christmas",    text: "Merry Christmas, my love! Thank you for being my favorite person, my safe place and the best part of my year. I love you, always." }
+];
+/* ================================================================= */
+
+(function(){
+  var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var now = new Date();
+  var preview = /[?&]unlock=all\b/.test(location.search); // add ?unlock=all to the link to preview every envelope
+  var year = now.getFullYear();
+  var read = {};
+  try { read = JSON.parse(localStorage.getItem('xmas-read') || '{}'); } catch (e) {}
+  function save(){ try { localStorage.setItem('xmas-read', JSON.stringify(read)); } catch (e) {} }
+
+  var box = document.getElementById('envelopes');
+  var status = document.getElementById('cd-status');
+  var modal = document.getElementById('xm');
+  document.body.appendChild(modal); // keep it above the snow
+  var lastFocus = null;
+
+  function startOf(d){ return new Date(year, 11, d); }
+  var today0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  var xmas = new Date(year, 11, 25);
+  var left = Math.round((xmas - today0) / 86400000);
+  document.getElementById('cd-left').textContent =
+    left > 1 ? left + ' sleeps until Christmas' :
+    left === 1 ? 'One more sleep!' :
+    left === 0 ? 'Merry Christmas!' : 'See you next Christmas';
+
+  NOTES.forEach(function(n, i){
+    var day = FIRST_DAY + i;
+    var unlock = startOf(day);
+    var isOpen = preview || today0 >= unlock;
+    var isToday = !preview && today0.getTime() === unlock.getTime();
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'env' + (isOpen ? '' : ' locked') + (isToday ? ' today' : '') + (read[day] ? ' read' : '') + (i === NOTES.length - 1 ? ' big' : '');
+    var label = 'Dec ' + day;
+    b.setAttribute('aria-label', isOpen ? 'Open the envelope for ' + label : label + ', not open yet');
+    b.innerHTML =
+      '<svg viewBox="0 0 120 86" aria-hidden="true">' +
+        '<rect class="e-body" x="3" y="8" width="114" height="74" rx="4"/>' +
+        '<path class="e-flap" d="M3 12 L60 52 L117 12 L117 8 Q117 8 113 8 L7 8 Q3 8 3 12Z"/>' +
+        '<path class="e-flap" d="M3 80 L48 42 M117 80 L72 42" fill="none"/>' +
+        '<circle class="e-seal" cx="60" cy="50" r="14"/>' +
+        '<text class="e-num" x="60" y="50">' + (i + 1) + '</text>' +
+      '</svg><span class="e-date">' + (isToday ? 'Open me! &middot; ' : '') + label + '</span>';
+    b.addEventListener('click', function(){
+      if (!isOpen) {
+        b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake');
+        status.textContent = 'Not yet! This one opens on ' + MONTHS[11] + ' ' + day + '.';
+        return;
+      }
+      status.textContent = '';
+      lastFocus = b;
+      document.getElementById('xm-day').textContent = 'Day ' + (i + 1) + ' \u00b7 Dec ' + day;
+      document.getElementById('xm-title').textContent = n.title;
+      document.getElementById('xm-text').textContent = n.text;
+      modal.classList.add('show');
+      document.getElementById('xm-close').focus();
+      read[day] = 1; save(); b.classList.add('read');
+    });
+    box.appendChild(b);
+  });
+
+  function close(){ modal.classList.remove('show'); if (lastFocus) lastFocus.focus(); }
+  document.getElementById('xm-close').addEventListener('click', close);
+  modal.addEventListener('click', function(e){ if (e.target === modal) close(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') close(); });
+})();
+</script>
+<script src="shared.js"></script>
+<script>if("serviceWorker" in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});</script>
+</body>
+</html>

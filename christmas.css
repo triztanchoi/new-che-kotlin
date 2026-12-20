@@ -1,0 +1,36 @@
+/* Christmas layer shared by every page: snow, string lights, poinsettias.
+   Remove the two Christmas lines from a page (css + js) to switch it off. */
+.xmas-snow{position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:4;}
+
+.xmas-lights{
+  position:fixed; top:0; left:0; right:0; height:34px;
+  display:flex; justify-content:space-between; align-items:flex-start;
+  padding:0 6px; pointer-events:none; z-index:6; overflow:hidden;
+}
+.xmas-lights::before{ /* the wire */
+  content:""; position:absolute; left:-4px; right:-4px; top:2px; height:10px;
+  border-bottom:2px solid rgba(20,20,20,.55);
+  border-radius:0 0 50% 50% / 0 0 100% 100%;
+}
+.xmas-bulb{
+  position:relative; width:9px; height:15px; margin-top:8px;
+  border-radius:50% 50% 55% 55% / 35% 35% 65% 65%;
+  background:var(--c); color:var(--c);
+  box-shadow:0 0 8px 1px var(--c);
+  animation:xmas-twinkle 2.6s ease-in-out infinite;
+  animation-delay:var(--d);
+}
+.xmas-bulb::before{content:""; position:absolute; left:2px; top:-4px; width:5px; height:5px; background:#3a3a3a; border-radius:1px;}
+.xmas-bulb:nth-child(odd){margin-top:12px;}
+@keyframes xmas-twinkle{0%,100%{opacity:1;} 50%{opacity:.35; box-shadow:0 0 3px 0 var(--c);}}
+
+.poinsettia{display:block; overflow:visible;}
+.p-bract-a{fill:#8E2229; stroke:#C9A45C; stroke-width:.8; stroke-linejoin:round;}
+.p-bract-b{fill:#B3323A; stroke:#C9A45C; stroke-width:.8; stroke-linejoin:round;}
+.p-leaf{fill:#3F6A52; stroke:#8D7440; stroke-width:.8; stroke-linejoin:round;}
+.p-eye{fill:#E39B2D;}
+
+@media (prefers-reduced-motion: reduce){
+  .xmas-bulb{animation:none;}
+}
+@media (max-width:520px){ .xmas-lights{height:30px;} }
