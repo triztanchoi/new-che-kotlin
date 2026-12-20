@@ -1,7 +1,7 @@
 /* Offline support for the archive.
    To publish an update: change your files, bump VERSION below, push.
    The next time someone opens the app online, they get the new version. */
-const VERSION = 'v2';
+const VERSION = 'v3';
 const CORE_CACHE = 'archive-core-' + VERSION;
 const MEDIA_CACHE = 'archive-media-v1'; // kept across versions so big files aren't re-downloaded
 
