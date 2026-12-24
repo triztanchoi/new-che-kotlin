@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Choche's Wrapped</title>
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#2E6B4C">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="../icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../christmas.css">
+<link rel="stylesheet" href="../shared.css">
+<style>
+  .page{padding-top:118px; padding-bottom:36px;}
+  .wrap{width:100%; max-width:440px; display:flex; flex-direction:column; align-items:stretch;}
+  .bars{display:flex; gap:7px; margin:0 4px 16px;}
+  .bars i{flex:1; height:7px; border-radius:6px 3px 7px 3px; background:rgba(255,246,221,.38); box-shadow:inset 0 1px 1px rgba(8,38,22,.3); transition:background .25s;}
+  .bars i.done{background:#FFF6DD;}
+  .bars i.now{background:var(--k-red); box-shadow:0 0 0 1px rgba(255,246,221,.8);}
+
+  .stage{position:relative; height:min(64vh, 560px); min-height:430px;}
+  .slide{
+    position:absolute; inset:0; padding:42px 34px 30px; display:flex; flex-direction:column; justify-content:center;
+    text-align:left; transform:rotate(var(--rot,-1.2deg)); animation:in .45s cubic-bezier(.3,.7,.2,1) both;
+  }
+  @keyframes in{from{opacity:0; transform:translateX(36px) rotate(calc(var(--rot,-1deg) + 4deg));} to{opacity:1; transform:translateX(0) rotate(var(--rot,-1deg));}}
+  .slide.back{animation-name:inback;}
+  @keyframes inback{from{opacity:0; transform:translateX(-36px) rotate(calc(var(--rot,-1deg) - 4deg));} to{opacity:1; transform:translateX(0) rotate(var(--rot,-1deg));}}
+  .slide .tape{top:-13px; left:calc(50% - 48px);}
+  .slide .icon{position:absolute; right:24px; top:20px; font-size:66px; transform:rotate(10deg);}
+
+  .t-lined{--paper-bg:#FFFDF6; color:var(--k-ink);} .t-lined h2,.t-lined .num{color:var(--k-red);} .t-lined .icon{color:var(--k-red);}
+  .t-green{--paper-bg:#1F6B4A; color:#FFF6DD;} .t-green h2,.t-green .num,.t-green .unit,.t-green .kicker{color:#FFF6DD;} .t-green .icon{color:#FFD9A8;}
+  .t-yellow{--paper-bg:#F7DD6B; color:var(--k-ink);} .t-yellow h2,.t-yellow .num{color:var(--k-red);} .t-yellow .icon{color:var(--k-green);}
+  .t-red{--paper-bg:#B8252B; color:#FFF6DD;} .t-red h2,.t-red .num,.t-red .unit,.t-red .kicker{color:#FFF6DD;} .t-red .icon{color:#FFE9A8;}
+  .t-kraft{--paper-bg:#E7D9B6; color:var(--k-ink);} .t-kraft h2,.t-kraft .num{color:var(--k-red);} .t-kraft .icon{color:var(--k-red);}
+
+  .kicker{font-size:27px; line-height:1.1; margin:0 0 4px; padding-right:70px;}
+  .num{font-family:var(--k-marker); font-size:clamp(96px,22vw,138px); line-height:.95; margin:0; transform:rotate(-2deg); transform-origin:left;}
+  .unit{font-family:var(--k-marker); font-size:36px; line-height:1.05; margin:2px 0 16px;}
+  .text{font-size:24px; line-height:1.25; margin:0;}
+  .lines{margin:0; padding:0; list-style:none; font-size:23px; line-height:1.2;}
+  .lines li{margin:0 0 9px; padding-left:28px; position:relative;}
+  .lines li::before{content:""; position:absolute; left:2px; top:.5em; width:13px; height:13px; border:2.5px solid currentColor; border-radius:3px 7px 4px 6px; transform:rotate(-8deg); opacity:.8;}
+  .slide h2{font-size:clamp(40px,10vw,52px); margin:0 0 16px; padding-right:60px;}
+  .items{list-style:none; margin:0; padding:0;}
+  .items li{margin:0 0 12px;}
+  .items b{display:block; font-family:var(--k-marker); font-weight:400; font-size:28px; line-height:1.05;}
+  .items span{display:block; font-size:21px; line-height:1.15; opacity:.9;}
+  .cover{align-items:flex-start; justify-content:flex-end; padding-bottom:44px;}
+  .cover h2{font-size:clamp(54px,14vw,78px); line-height:.95; color:#FFF6DD; padding-right:0;}
+  .cover .sub{font-size:25px; margin:0 0 22px; color:#FFEFD0;}
+  .cover .hint{font-family:var(--k-type); font-size:16px; color:#FFD9A8;}
+  .cover .icon{top:26px; right:28px; font-size:92px;}
+  .sign{font-family:var(--k-marker); font-size:34px; color:var(--k-red); margin-top:18px; transform:rotate(-2deg);}
+  .again{margin-top:20px; align-self:flex-start;}
+
+  .slide.has-more{padding-bottom:84px;}
+  .more-btn{
+    position:absolute; left:30px; bottom:22px; z-index:6; padding:6px 18px 7px; font-family:var(--k-marker); font-size:24px; line-height:1; cursor:pointer;
+    color:#FFF6DD; background:var(--k-ink); border:0; box-shadow:2px 3px 0 rgba(8,38,22,.45);
+    border-radius:255px 18px 225px 15px / 15px 225px 18px 255px; transform:rotate(-1.2deg);
+  }
+  .t-red .more-btn,.t-green .more-btn{background:#FFF6DD; color:var(--k-red-d);}
+  .more-btn::after{content:" \25BE";}
+  .slide.compact .items li{margin-bottom:8px;}
+  .slide.compact .items b{font-size:24px;}
+  .slide.compact .items span{font-size:18px;}
+  .slide.compact h2{margin-bottom:10px;}
+  .more-modal{position:fixed; inset:0; z-index:40; display:none; place-items:center; padding:24px 18px; background:rgba(5,30,18,.78);}
+  .more-modal.show{display:grid;}
+  .more-card{position:relative; width:min(420px,100%); max-height:84vh; display:flex; flex-direction:column; padding:40px 26px 20px 58px; --paper-bg:#FFFDF6; color:var(--k-ink);}
+  .more-card h3{font-size:36px; color:var(--k-red); margin:0 0 10px;}
+  .more-card ol{margin:0; padding:0 0 0 1.5em; overflow:auto; font-size:22px; line-height:1.25;}
+  .more-card li{margin:0 0 6px;}
+  .more-card .btn-pen{align-self:flex-start; margin-top:14px;}
+  .nav{display:flex; justify-content:space-between; align-items:center; margin:28px 6px 0;}
+  .nav button{
+    font-family:var(--k-marker); font-size:27px; line-height:1; padding:6px 4px; cursor:pointer; border:0; background:none;
+    color:#FFF6DD; text-shadow:1px 2px 0 rgba(8,38,22,.5);
+  }
+  .nav button:disabled{opacity:.35; cursor:default;}
+  .nav button:not(:disabled):hover{text-decoration:underline wavy; text-underline-offset:6px;}
+  .count{font-family:var(--k-type); font-size:16px; color:#FFF6DD;}
+  .zone{position:absolute; top:0; bottom:84px; z-index:5; cursor:pointer; background:none; border:0; padding:0;}
+  .zone.l{left:0; width:30%;} .zone.r{right:0; width:70%;}
+  .zone:focus-visible{outline:3px dashed var(--k-red);}
+  @media (prefers-reduced-motion: reduce){ .slide,.slide.back{animation:none;} .bars i{transition:none;} }
+</style>
+</head>
+<body>
+<main class="page">
+  <a class="back" href="../">Back to the hub</a>
+  <div class="wrap">
+    <div class="bars" id="bars" aria-hidden="true"></div>
+    <div class="stage" id="stage" aria-live="polite">
+      <button class="zone l" id="zl" type="button" aria-label="Previous"></button>
+      <button class="zone r" id="zr" type="button" aria-label="Next"></button>
+    </div>
+    <div class="nav">
+      <button id="prev" type="button">Back</button>
+      <span class="count" id="count"></span>
+      <button id="next" type="button">Next</button>
+    </div>
+  </div>
+</main>
+
+<script src="wrapped.js"></script>
+<script>
+(function(){
+  var stage = document.getElementById('stage'), bars = document.getElementById('bars');
+  var prev = document.getElementById('prev'), next = document.getElementById('next'), count = document.getElementById('count');
+  var rots = [-1.6, 1.2, -.8, 1.8, -1.2, .9, -1.9, 1.1];
+  var tapes = ['t-gold', 't-green', 't-red', 't-clear'];
+  var cur = 0, shown = null;
+  SLIDES.forEach(function(){ bars.appendChild(document.createElement('i')); });
+
+  function esc(s){ var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+  function icon(name){ return '<svg class="doodle icon" viewBox="0 0 64 64" aria-hidden="true"><use href="#d-' + (name || 'star') + '"/></svg>'; }
+
+  function build(s, i){
+    var el = document.createElement('section');
+    el.className = 'slide paper t-' + (s.theme || 'lined') + (s.theme === 'lined' ? ' lined' : '') + (s.type === 'cover' ? ' cover' : '') + (s.more ? ' has-more' : '') + (s.compact ? ' compact' : '');
+    el.style.setProperty('--rot', rots[i % rots.length] + 'deg');
+    var h = '<i class="tape ' + tapes[i % tapes.length] + '" style="--r:' + (i % 2 ? 3 : -4) + 'deg"></i>' + icon(s.icon);
+    if (s.type === 'cover') {
+      h += '<h2>' + esc(s.title) + '</h2><p class="sub">' + esc(s.sub) + '</p><p class="hint">' + esc(s.hint || 'Tap to start') + '</p>';
+    } else if (s.type === 'big') {
+      h += '<p class="kicker">' + esc(s.kicker) + '</p><p class="num">' + esc(s.number) + '</p><p class="unit">' + esc(s.unit) + '</p>';
+      if (s.text) h += '<p class="text">' + esc(s.text) + '</p>';
+      if (s.list) h += '<ul class="lines">' + s.list.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
+    } else if (s.type === 'list') {
+      h += '<h2>' + esc(s.title) + '</h2><ul class="items">' + s.items.map(function(x){ return '<li><b>' + esc(x.main) + '</b>' + (x.sub ? '<span>' + esc(x.sub) + '</span>' : '') + '</li>'; }).join('') + '</ul>';
+    } else {
+      h += '<h2>' + esc(s.title) + '</h2><p class="text">' + esc(s.text) + '</p><p class="sign">' + esc(s.sign || '') + '</p><button class="btn-pen again" id="again" type="button">See it again</button>';
+    }
+    if (s.more) h += '<button class="more-btn" type="button">' + esc(s.more.label) + '</button>';
+    el.innerHTML = h;
+    var mb = el.querySelector('.more-btn');
+    if (mb) mb.addEventListener('click', function(){ openMore(s.more); });
+    return el;
+  }
+
+  var modal = document.createElement('div');
+  modal.className = 'more-modal'; modal.setAttribute('role', 'dialog'); modal.setAttribute('aria-modal', 'true');
+  document.body.appendChild(modal);
+  var lastBtn = null;
+  function closeMore(){ modal.classList.remove('show'); if (lastBtn) lastBtn.focus(); }
+  function openMore(m){
+    lastBtn = document.activeElement;
+    modal.innerHTML = '<div class="more-card paper lined"><i class="tape t-red" style="top:-12px;left:calc(50% - 48px)"></i><h3>' + esc(m.title) + '</h3><ol>' +
+      m.items.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ol><button class="btn-pen" type="button">Close</button></div>';
+    modal.querySelector('button').addEventListener('click', closeMore);
+    modal.classList.add('show'); modal.querySelector('button').focus();
+  }
+  modal.addEventListener('click', function(e){ if (e.target === modal) closeMore(); });
+
+  /* Music: plays while a slide with "audio" is showing, fades out when you leave it. */
+  var song = null, songFile = null, fadeT = null;
+  function stopSong(){
+    var a = song; song = null; songFile = null;
+    if (!a) return;
+    clearInterval(fadeT);
+    fadeT = setInterval(function(){
+      if (a.volume > 0.08) a.volume = Math.max(0, a.volume - 0.08);
+      else { clearInterval(fadeT); a.pause(); }
+    }, 60);
+  }
+  function playSong(file){
+    if (songFile === file) return;
+    stopSong(); songFile = file;
+    var a = new Audio(file); a.volume = 0.85; a.loop = true; song = a;
+    var pr = a.play(); if (pr && pr.catch) pr.catch(function(){});
+  }
+  document.addEventListener('visibilitychange', function(){ if (song) { if (document.hidden) song.pause(); else { var pr = song.play(); if (pr && pr.catch) pr.catch(function(){}); } } });
+
+  function go(n, back){
+    n = Math.max(0, Math.min(SLIDES.length - 1, n));
+    if (n === shown) return;
+    if (shown !== null) { var old = stage.querySelector('.slide'); if (old) old.remove(); }
+    var el = build(SLIDES[n], n);
+    if (back) el.classList.add('back');
+    stage.insertBefore(el, stage.firstChild);
+    var again = el.querySelector('#again'); if (again) again.addEventListener('click', function(){ go(0, true); });
+    shown = cur = n;
+    if (SLIDES[n].audio) playSong(SLIDES[n].audio); else stopSong();
+    Array.prototype.forEach.call(bars.children, function(b, k){ b.className = k < n ? 'done' : k === n ? 'now' : ''; });
+    count.textContent = (n + 1) + ' of ' + SLIDES.length;
+    prev.disabled = n === 0; next.disabled = n === SLIDES.length - 1;
+  }
+  prev.addEventListener('click', function(){ go(cur - 1, true); });
+  next.addEventListener('click', function(){ go(cur + 1); });
+  document.getElementById('zl').addEventListener('click', function(){ go(cur - 1, true); });
+  document.getElementById('zr').addEventListener('click', function(){ go(cur + 1); });
+  document.addEventListener('keydown', function(e){ if (modal.classList.contains('show')) { if (e.key === 'Escape') closeMore(); return; } if (e.key === 'ArrowRight') go(cur + 1); if (e.key === 'ArrowLeft') go(cur - 1, true); });
+  var x0 = null;
+  stage.addEventListener('touchstart', function(e){ x0 = e.touches[0].clientX; }, { passive: true });
+  stage.addEventListener('touchend', function(e){ if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) go(cur + (dx < 0 ? 1 : -1), dx > 0); x0 = null; }, { passive: true });
+  go(0);
+})();
+</script>
+<script src="../christmas.js"></script>
+<script>if("serviceWorker" in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("../sw.js").catch(function(){})});</script>
+</body>
+</html>

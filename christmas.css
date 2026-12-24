@@ -1,36 +1,74 @@
-/* Christmas layer shared by every page: snow, string lights, poinsettias.
-   Remove the two Christmas lines from a page (css + js) to switch it off. */
+@import url("https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Patrick+Hand&family=Special+Elite&display=swap");
+
+/* Christmas scrapbook: kraft paper, tape, marker and ballpoint pen.
+   Colors and fonts live here so every page shares them. */
+:root{
+  --k-bg:#2E6B4C;
+  --snow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cg fill='%23fff'%3E%3Ccircle cx='20' cy='30' r='1.6' opacity='.55'/%3E%3Ccircle cx='75' cy='12' r='1.1' opacity='.4'/%3E%3Ccircle cx='130' cy='45' r='1.8' opacity='.5'/%3E%3Ccircle cx='160' cy='110' r='1.2' opacity='.45'/%3E%3Ccircle cx='95' cy='88' r='1.5' opacity='.5'/%3E%3Ccircle cx='40' cy='130' r='1.2' opacity='.4'/%3E%3Ccircle cx='118' cy='160' r='1.7' opacity='.55'/%3E%3Ccircle cx='8' cy='85' r='1' opacity='.35'/%3E%3C/g%3E%3C/svg%3E");
+  --k-bg-d:#8F6A3E;
+  --k-paper:#F6EDD8;
+  --k-paper-d:#E7D9B6;
+  --k-white:#FFFDF6;
+  --k-red:#C0272D;
+  --k-red-d:#8E1B20;
+  --k-green:#1F6B4A;
+  --k-green-d:#154B34;
+  --k-ink:#2B3A6B;        /* ballpoint pen */
+  --k-pencil:#4B4036;
+  --k-yellow:#F7DD6B;
+  --k-marker:'Caveat Brush','Segoe Print','Bradley Hand',cursive;
+  --k-hand:'Patrick Hand','Segoe Print','Comic Sans MS',cursive;
+  --k-type:'Special Elite','Courier New',monospace;
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .30 0 0 0 0 .20 0 0 0 0 .09 0 0 0 .55 -.08'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --scrawl:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath d='M3 8 C32 3 62 11 98 6 S160 9 197 4' fill='none' stroke='%23C0272D' stroke-width='3.2' stroke-linecap='round'/%3E%3Cpath d='M10 12 C50 8 90 13 130 9 S170 11 190 8' fill='none' stroke='%23C0272D' stroke-width='2' stroke-linecap='round' opacity='.7'/%3E%3C/svg%3E");
+}
+
+/* Paper with slightly wobbly cut edges and a soft shadow.
+   Put class "paper" on a box, and --paper-bg on it to change the colour. */
+.paper{position:relative; isolation:isolate; color:var(--k-pencil);}
+.paper::before{
+  content:""; position:absolute; inset:0; z-index:-1;
+  background:var(--grain), var(--paper-bg, var(--k-paper));
+  filter:url(#rough) drop-shadow(0 7px 7px rgba(50,28,5,.32));
+}
+/* Lined notebook paper */
+.lined::before{
+  background:
+    linear-gradient(90deg, transparent 54px, rgba(192,39,45,.45) 54px 56px, transparent 56px),
+    repeating-linear-gradient(transparent 0 33px, rgba(70,110,185,.32) 33px 34px),
+    var(--grain), var(--paper-bg, var(--k-white));
+  background-position:0 0, 0 30px, 0 0, 0 0;
+}
+
+/* Washi tape */
+.tape{
+  position:absolute; z-index:4; width:96px; height:28px; pointer-events:none;
+  transform:rotate(var(--r,-4deg));
+  filter:drop-shadow(0 1px 1px rgba(40,20,0,.3));
+  clip-path:polygon(0 0,3% 12%,0 25%,3% 38%,0 50%,3% 63%,0 75%,3% 88%,0 100%,100% 100%,97% 88%,100% 75%,97% 63%,100% 50%,97% 38%,100% 25%,97% 12%,100% 0);
+}
+.t-red{background:repeating-linear-gradient(135deg, rgba(192,39,45,.88) 0 7px, rgba(255,253,246,.9) 7px 14px);}
+.t-green{background:radial-gradient(circle, rgba(255,255,255,.85) 2px, transparent 2.6px) 0 0/10px 10px, rgba(31,107,74,.88);}
+.t-gold{background:rgba(238,196,92,.85);}
+.t-clear{background:rgba(255,255,255,.55);}
+
+.scrawl-under{display:inline-block; padding-bottom:6px; background:var(--scrawl) 0 100%/100% 12px no-repeat;}
+
+/* Doodles: always drawn in pen, so no fill */
+.doodle{width:1em; height:1em; fill:none; stroke:currentColor; stroke-width:2.7; stroke-linecap:round; stroke-linejoin:round; overflow:visible;}
+.doodle .fill{fill:currentColor; stroke:none;}
+
+/* String of Christmas lights */
+.k-lights{position:absolute; top:0; left:0; right:0; height:112px; z-index:6; pointer-events:none; overflow:hidden;}
+.k-lights svg.line{position:absolute; left:0; top:0; width:100%; height:100%; overflow:visible;}
+.k-bulb{position:absolute; width:16px; height:30px; transform-origin:50% 0;}
+.k-bulb svg{position:relative; z-index:1; display:block; width:100%; height:100%; overflow:visible;}
+.k-bulb::after{
+  content:""; position:absolute; left:50%; top:10px; width:54px; height:54px; margin-left:-27px; border-radius:50%;
+  background:radial-gradient(circle, var(--c) 0, transparent 66%); opacity:.5; animation:k-twinkle 2.8s ease-in-out infinite; animation-delay:var(--d,0s);
+}
+@keyframes k-twinkle{0%,100%{opacity:.28;} 50%{opacity:.75;}}
+@media (prefers-reduced-motion: reduce){ .k-bulb::after{animation:none;} }
+
+/* A few slow flakes */
 .xmas-snow{position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:4;}
-
-.xmas-lights{
-  position:fixed; top:0; left:0; right:0; height:34px;
-  display:flex; justify-content:space-between; align-items:flex-start;
-  padding:0 6px; pointer-events:none; z-index:6; overflow:hidden;
-}
-.xmas-lights::before{ /* the wire */
-  content:""; position:absolute; left:-4px; right:-4px; top:2px; height:10px;
-  border-bottom:2px solid rgba(20,20,20,.55);
-  border-radius:0 0 50% 50% / 0 0 100% 100%;
-}
-.xmas-bulb{
-  position:relative; width:9px; height:15px; margin-top:8px;
-  border-radius:50% 50% 55% 55% / 35% 35% 65% 65%;
-  background:var(--c); color:var(--c);
-  box-shadow:0 0 8px 1px var(--c);
-  animation:xmas-twinkle 2.6s ease-in-out infinite;
-  animation-delay:var(--d);
-}
-.xmas-bulb::before{content:""; position:absolute; left:2px; top:-4px; width:5px; height:5px; background:#3a3a3a; border-radius:1px;}
-.xmas-bulb:nth-child(odd){margin-top:12px;}
-@keyframes xmas-twinkle{0%,100%{opacity:1;} 50%{opacity:.35; box-shadow:0 0 3px 0 var(--c);}}
-
-.poinsettia{display:block; overflow:visible;}
-.p-bract-a{fill:#8E2229; stroke:#C9A45C; stroke-width:.8; stroke-linejoin:round;}
-.p-bract-b{fill:#B3323A; stroke:#C9A45C; stroke-width:.8; stroke-linejoin:round;}
-.p-leaf{fill:#3F6A52; stroke:#8D7440; stroke-width:.8; stroke-linejoin:round;}
-.p-eye{fill:#E39B2D;}
-
-@media (prefers-reduced-motion: reduce){
-  .xmas-bulb{animation:none;}
-}
-@media (max-width:520px){ .xmas-lights{height:30px;} }

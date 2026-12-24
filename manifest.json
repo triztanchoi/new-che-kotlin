@@ -1,13 +1,13 @@
 {
-  "name": "Cheanelle's Web-Things Archive",
+  "name": "Cheanelle's Little Archives",
   "short_name": "Archive",
   "description": "Sol and Chippy, Soi's Message Board and the Map of You, all in one place.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#1B2A23",
-  "theme_color": "#1B2A23",
+  "background_color": "#2E6B4C",
+  "theme_color": "#2E6B4C",
   "icons": [
     { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },

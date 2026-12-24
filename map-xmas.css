@@ -1,0 +1,73 @@
+/* Scrapbook skin for the Map of You. Loaded after the page's own styles. */
+html,body{
+  background:radial-gradient(ellipse at 50% 30%, transparent 50%, rgba(5,30,18,.5) 100%), var(--snow), var(--k-bg);
+  background-attachment:fixed;
+}
+html{padding-top:100px;}
+body::before{opacity:.07;}
+
+/* Password gate */
+.gate-card{
+  background:radial-gradient(ellipse at 45% 25%, #FBF3E0, #EADBB6 85%);
+  border-color:#D4A64A;
+  box-shadow:0 0 0 5px #143D2A, 0 0 0 6px #D4A64A, 0 20px 70px #0009;
+}
+.gate-card:before{border-color:#D4A64A;}
+.gate-card:after{border-color:#B3262F; opacity:.45;}
+.mini-title{color:#1F5A43;}
+.gate h1 em{color:#B3262F;}
+.gate p{color:#5E4A3E;}
+.keyhole{color:#B3262F;}
+.password-row input{background:#FFFBF1d9; border-color:#C9AC6A;}
+.password-row input:focus{box-shadow:0 0 0 2px #D4A64A;}
+.password-row button{background:#B3262F; border-color:#84171F;}
+.error{color:#84171F !important;}
+.hint{color:#6A564B !important;}
+.hub-link{color:#1F5A43;}
+
+/* The map */
+.map{
+  background:linear-gradient(105deg, #EADBB6, #F7EFDD 42%, #E4D3A9);
+  box-shadow:0 0 0 5px #143D2A, 0 0 0 6px #D4A64A, 0 18px 65px #000a;
+}
+.map:before{border-color:#B3262F; opacity:.5;}
+.map:after{border-color:#D4A64A;}
+.map-header .top{color:#1F5A43;}
+.map-header h1{color:#84171F; text-shadow:1px 1px #FFF3D8;}
+.map-header p{color:#5E4A3E;}
+.map-header .rule{background:#B3262F; opacity:.45;}
+.terrain{border-right-color:#CDBA8B;}
+.forest{fill:#1F5A43; opacity:.82;}
+.river{stroke:#9FC3DD; opacity:.75;}
+.route{stroke:#B3262F;}
+.route2{stroke:#D4A64A; opacity:.45;}
+.land-label{fill:#84171F;}
+.terrain-label{fill:#6F86AD;}
+.marker{color:#2A1C18;}
+.marker .pin{color:#B3262F; text-shadow:1px 1px #FFF3D8;}
+.marker .label{background:#F7EFDDcc; border-bottom-color:#D4A64A;}
+.marker:hover .pin,.marker:focus .pin{color:#1F5A43;}
+.marker.active .label{background:#1F5A43; color:#F7EFDD;}
+.marker.active .pin{color:#1F5A43;}
+.trail{color:#B3262F;}
+.compass{background:#F7EFDDaa; border-color:#D4A64A; color:#1F5A43;}
+.side-notes{background:rgba(31,90,67,.07);}
+.side-notes .tiny{color:#1F5A43;}
+.side-notes h2,.note-card h3{color:#2A1C18;}
+.side-notes .intro,.note-card p{color:#5E4A3E;}
+.note-card{border-top-color:#D4A64A;}
+.note-card .num{color:#B3262F;}
+.instruction{color:#1F5A43;}
+.map-footer{color:#1F5A43;}
+.map-footer span{color:#B3262F;}
+
+/* Note pop-up */
+.modal{background:rgba(40,22,5,.8);}
+.modal-card{
+  background:radial-gradient(ellipse at top, #FBF3E0, #EADBB6);
+  border-color:#D4A64A; box-shadow:0 0 0 5px #143D2A, 0 0 0 6px #D4A64A;
+}
+.modal-card:before{border-color:#B3262F; opacity:.4;}
+.modal-card .icon{color:#B3262F;}
+.modal-card p{color:#4A372E;}
+.close{background:#B3262F; border-color:#84171F;}

@@ -3,413 +3,301 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cheanelle's Web-Things Archive</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="shared.css">
-<link rel="stylesheet" href="christmas.css">
-<style>
-  /* The bouquet is the one thing that moves: it opens once on load. */
-  .bouquet{
-    width:min(290px,70vw);
-    height:auto;
-    display:block;
-    margin:0 auto 10px;
-    overflow:visible;
-  }
-  .bloom{
-    transform-box:fill-box;
-    transform-origin:center;
-    animation:open 2.4s cubic-bezier(.2,.7,.2,1) both;
-  }
-  .bud-l, .bud-r{
-    transform-box:fill-box;
-    transform-origin:50% 100%;
-    animation:sway 2.4s cubic-bezier(.2,.7,.2,1) both;
-  }
-  .bud-l{--from:6deg;}
-  .bud-r{--from:-6deg;}
-  @keyframes open{
-    from{transform:scale(.35) rotate(-40deg); opacity:0;}
-    55%{opacity:1;}
-    to{transform:scale(1) rotate(0); opacity:1;}
-  }
-  @keyframes sway{
-    from{transform:rotate(var(--from)); opacity:.0;}
-    to{transform:rotate(0); opacity:1;}
-  }
-
-  .plates{
-    display:grid;
-    grid-template-columns:repeat(3, minmax(0, 272px));
-    justify-content:center;
-    gap:28px;
-    width:100%;
-    max-width:1020px;
-    margin:0 auto;
-    align-items:stretch;
-  }
-  .plate{
-    position:relative;
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    text-align:center;
-    padding:28px 22px 24px;
-    color:inherit;
-    text-decoration:none;
-    background:var(--panel);
-    border:1px solid var(--gold-dim);
-    border-radius:136px 136px 4px 4px;
-    transition:border-color .25s ease, background-color .25s ease;
-  }
-  .plate::before{
-    content:"";
-    position:absolute; inset:7px;
-    border:1px solid var(--gold-dim);
-    border-radius:129px 129px 2px 2px;
-    opacity:.45;
-    pointer-events:none;
-    transition:opacity .25s ease, border-color .25s ease;
-  }
-  .plate:nth-child(2){transform:translateY(-26px);}
-  .plate:hover, .plate:focus-visible{border-color:var(--pollen); background:#263a2f;}
-  .plate:hover::before, .plate:focus-visible::before{border-color:var(--pollen); opacity:.7;}
-
-  .art{
-    width:100%;
-    height:140px;
-    display:flex;
-    align-items:flex-end;
-    justify-content:center;
-    margin-bottom:20px;
-  }
-  .art svg{height:100%; width:auto; overflow:visible;}
-  .art.wide svg{height:auto; width:132px; align-self:center;}
-
-  .plate h2{
-    font-family:var(--display);
-    font-weight:400;
-    font-size:22px;
-    line-height:1.12;
-    margin:0 0 8px;
-    color:var(--petal);
-  }
-  .plate p{
-    margin:0 0 16px;
-    font-size:17px;
-    color:var(--text-soft);
-    max-width:24ch;
-  }
-  .state{
-    margin-top:auto;
-    font-style:italic;
-    font-size:16px;
-    color:var(--gold);
-    border-top:1px solid var(--gold-dim);
-    padding-top:10px;
-    width:100%;
-  }
-
-  @media (max-width:980px){
-    .plates{grid-template-columns:minmax(0, 320px); gap:30px;}
-    .plate:nth-child(2){transform:none;}
-  }
-  @media (prefers-reduced-motion: reduce){
-    .bloom, .bud-l, .bud-r{animation:none;}
-    .plate, .plate::before{transition:none;}
-  }
-
-  /* ---- Christmas ---- */
-  .bouquet-wrap{position:relative; width:min(290px,70vw); margin:0 auto;}
-  .bouquet-wrap .bouquet{width:100%;}
-  .pt{position:absolute; bottom:4px; width:clamp(58px,17vw,92px); height:auto; filter:drop-shadow(0 3px 6px rgba(0,0,0,.35));}
-  .pt.l{left:clamp(-44px,-3vw,-12px); transform:rotate(-12deg);}
-  .pt.r{right:clamp(-44px,-3vw,-12px); transform:rotate(14deg) scaleX(-1);}
-  .eyebrow{
-    font-family:var(--display); font-style:italic; font-size:clamp(16px,2.4vw,20px);
-    letter-spacing:.14em; color:var(--gold); margin:0 0 8px; text-align:center;
-  }
-
-  .countdown{width:100%; max-width:1020px; margin:64px auto 0; text-align:center;}
-  .countdown h2{font-family:var(--display); font-weight:400; font-size:clamp(26px,4.4vw,38px); margin:0 0 6px; color:var(--petal);}
-  .countdown .sub{margin-bottom:10px;}
-  .cd-left{font-family:var(--display); color:var(--gold); font-size:18px; margin:0 0 26px;}
-  .envelopes{
-    display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:18px;
-    max-width:760px; margin:0 auto;
-  }
-  .env{
-    position:relative; background:none; border:0; padding:0; cursor:pointer; color:inherit;
-    font:inherit; text-align:center; transition:transform .2s ease;
-  }
-  .env svg{width:100%; height:auto; display:block; overflow:visible;}
-  .env .e-body{fill:#F1E8E3; stroke:var(--gold); stroke-width:1.4;}
-  .env .e-flap{fill:#E3D3CF; stroke:var(--gold); stroke-width:1.2; stroke-linejoin:round;}
-  .env .e-seal{fill:#A62B33; stroke:var(--gold); stroke-width:1.2;}
-  .env .e-num{fill:#F1E8E3; font-family:var(--display); font-size:15px; text-anchor:middle; dominant-baseline:central;}
-  .env .e-date{display:block; margin-top:6px; font-size:16px; font-style:italic; color:var(--text-soft);}
-  .env:hover:not(.locked), .env:focus-visible:not(.locked){transform:translateY(-4px) rotate(-1.5deg);}
-  .env.locked{cursor:not-allowed;}
-  .env.locked .e-body{fill:var(--panel); stroke:var(--gold-dim); stroke-dasharray:4 4;}
-  .env.locked .e-flap{fill:#1d2e25; stroke:var(--gold-dim);}
-  .env.locked .e-seal{fill:#2c4034; stroke:var(--gold-dim);}
-  .env.locked .e-num{fill:var(--gold-dim);}
-  .env.read .e-seal{fill:var(--leaf);}
-  .env.today .e-body{animation:glow 2.2s ease-in-out infinite;}
-  .env.today .e-date{color:var(--pollen); font-style:normal;}
-  .env.big .e-body{fill:#F6E6B6;}
-  .env.shake{animation:shake .35s;}
-  @keyframes glow{0%,100%{filter:drop-shadow(0 0 0 rgba(227,155,45,0));} 50%{filter:drop-shadow(0 0 12px rgba(227,155,45,.85));}}
-  @keyframes shake{25%{transform:translateX(-5px);} 75%{transform:translateX(5px);}}
-  .cd-status{min-height:26px; margin:22px 0 0; font-style:italic; color:var(--gold);}
-
-  .xm{
-    position:fixed; inset:0; z-index:30; display:none; place-items:center; padding:20px;
-    background:rgba(10,18,14,.82);
-  }
-  .xm.show{display:grid;}
-  .xm-card{
-    position:relative; width:min(460px,100%); max-height:90vh; overflow:auto;
-    padding:36px 30px 30px; text-align:center;
-    background:var(--panel); border:1px solid var(--gold-dim); border-radius:3px;
-    animation:rise .35s ease both;
-  }
-  .xm-card::before{content:""; position:absolute; inset:6px; border:1px solid var(--gold-dim); opacity:.5; pointer-events:none;}
-  .xm-card .xm-day{font-size:14px; letter-spacing:.2em; text-transform:uppercase; color:var(--gold); margin:0 0 6px;}
-  .xm-card h3{font-family:var(--display); font-weight:400; font-size:28px; margin:0 0 14px; color:var(--petal);}
-  .xm-card p{font-size:19px; line-height:1.6; margin:0 0 22px; color:var(--text);}
-  .xm-close{
-    font-family:var(--display); font-size:16px; padding:10px 24px; cursor:pointer;
-    color:var(--ground); background:var(--gold); border:1px solid var(--gold); border-radius:999px;
-  }
-  .xm-close:hover{background:var(--pollen); border-color:var(--pollen);}
-  @keyframes rise{from{opacity:0; transform:translateY(14px) scale(.97);} to{opacity:1; transform:none;}}
-
-  @media (max-width:640px){ .envelopes{grid-template-columns:repeat(2, minmax(0,1fr)); max-width:340px;} }
-  @media (prefers-reduced-motion: reduce){ .env.today .e-body, .xm-card, .env.shake{animation:none;} .env{transition:none;} }
-
-  /* ---- Install button ---- */
-  .install{
-    display:inline-block; margin:-14px auto 30px; padding:11px 26px;
-    font-family:var(--display); font-size:18px; cursor:pointer;
-    color:var(--ground); background:var(--gold); border:1px solid var(--gold); border-radius:999px;
-    transition:background-color .2s ease;
-  }
-  .install:hover,.install:focus-visible{background:var(--pollen); border-color:var(--pollen);}
-  .install[hidden]{display:none;}
-  .install-note{
-    max-width:34ch; margin:-14px auto 30px; padding:12px 16px; text-align:center;
-    font-size:16px; color:var(--text-soft); border:1px dashed var(--gold-dim); border-radius:6px;
-  }
-  .install-note[hidden]{display:none;}
-</style>
+<title>Cheanelle's Little Archives</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#1B2A23">
+<meta name="theme-color" content="#2E6B4C">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="christmas.css">
+<link rel="stylesheet" href="shared.css">
+<style>
+  /* ---------- Title ---------- */
+  .top{position:relative; width:100%; max-width:900px; text-align:center; margin-bottom:6px;}
+  .title{display:inline-block; padding:20px 40px 24px; transform:rotate(-1.3deg); --paper-bg:#FBF3DC; max-width:100%;}
+  .title h1{font-size:clamp(36px,6.6vw,66px); text-wrap:balance;}
+  .title .tape{top:-12px; left:-26px; --r:-32deg;}
+  .title .tape.b{top:auto; bottom:-10px; left:auto; right:-24px; --r:-28deg;}
+  .sticky{
+    position:absolute; right:-34px; bottom:-96px; width:150px; padding:16px 14px 14px; margin:0;
+    background:var(--k-yellow); color:var(--k-ink); font-size:21px; line-height:1.15; text-align:left;
+    transform:rotate(6deg); box-shadow:2px 6px 8px rgba(50,28,5,.35);
+    clip-path:polygon(0 0,100% 0,100% 88%,92% 100%,0 100%);
+  }
+  .sticky .doodle{color:var(--k-red); width:1.1em; height:1.1em; vertical-align:-3px;}
+  .lead{margin:22px 0 22px; font-size:25px; color:#FFF6DD; text-shadow:1px 2px 0 rgba(8,38,22,.45); transform:rotate(.6deg);}
+  .dymo{
+    display:inline-block; margin:0 0 6px; padding:8px 18px; cursor:pointer; border:0;
+    font-family:var(--k-type); font-size:17px; color:#F4F4EE; background:#222;
+    border-radius:3px; box-shadow:inset 0 0 0 2px #3a3a3a, 2px 4px 0 rgba(40,20,0,.4); transform:rotate(1.6deg);
+  }
+  .dymo:hover{background:#34302c;}
+  .dymo[hidden]{display:none;}
+  .install-note{max-width:34ch; margin:12px auto 0; padding:10px 14px; font-size:19px; color:var(--k-ink); background:#FFFDF6; transform:rotate(-1deg); box-shadow:2px 4px 6px rgba(50,28,5,.3);}
+  .install-note[hidden]{display:none;}
+
+  /* ---------- The three projects ---------- */
+  .projects{position:relative; display:flex; flex-wrap:wrap; justify-content:center; align-items:flex-start; gap:30px 26px; width:100%; max-width:1020px; margin:34px auto 0;}
+  .card{position:relative; display:block; color:inherit; text-decoration:none; transition:transform .25s ease;}
+  .card:hover,.card:focus-visible{transform:translateY(-8px) rotate(0deg) !important;}
+  .card h2{font-size:34px; margin-bottom:8px;}
+  .card p{margin:0 0 8px; color:var(--k-ink); font-size:22px; line-height:1.2;}
+  .card .sign{display:block; font-family:var(--k-marker); font-size:28px; line-height:1; color:var(--k-green); transform:rotate(-2deg); margin-top:12px;}
+
+  .c-game{width:296px; padding:44px 24px 34px 62px; transform:rotate(-2.2deg); --paper-bg:#FFFDF6;}
+  .c-game h2{padding-right:30px;}
+  .c-game .paw{position:absolute; right:12px; top:10px; font-size:38px; color:var(--k-red); transform:rotate(14deg);}
+  .c-game .tape{top:-14px; left:96px; --r:-3deg;}
+
+  .c-mail{width:310px; padding:36px 28px 30px; margin-top:28px; transform:rotate(1.8deg); --paper-bg:#EBDDB9;}
+  .c-mail::after{
+    content:""; position:absolute; inset:9px; z-index:-1; pointer-events:none;
+    border:7px solid transparent;
+    border-image:repeating-linear-gradient(-45deg, #C0272D 0 12px, #FFFDF6 12px 24px, #2E4F9A 24px 36px, #FFFDF6 36px 48px) 7;
+    filter:url(#rough); opacity:.9;
+  }
+  .c-mail > h2,.c-mail > .lines{position:relative; z-index:1;}
+  .c-mail h2{padding-right:70px;}
+  .stamp{position:absolute; top:22px; right:22px; width:58px; height:68px; padding:6px; z-index:2;
+    background:radial-gradient(circle, transparent 2.7px, #FFFDF6 3.2px) -4px -4px/8px 8px; transform:rotate(4deg);}
+  .stamp i{display:grid; place-items:center; width:100%; height:100%; background:#C0272D; color:#FFF6DD; font-size:30px;}
+  .postmark{position:absolute; top:46px; right:62px; width:64px; height:64px; border:2px solid rgba(43,58,107,.5); border-radius:50%;
+    display:grid; place-items:center; font-family:var(--k-type); font-size:10px; line-height:1.1; text-align:center; color:rgba(43,58,107,.65); transform:rotate(-16deg); z-index:2;}
+  .c-mail .lines{margin-top:12px; border-top:1.5px dotted rgba(75,64,54,.4);}
+
+  .c-map{
+    width:290px; padding:40px 26px 28px; transform:rotate(-.8deg); margin-top:6px; --paper-bg:#EAE2C4;
+  }
+  .c-map::after{
+    content:""; position:absolute; inset:0; pointer-events:none; z-index:0;
+    background:linear-gradient(90deg, transparent 32.8%, rgba(60,35,10,.10) 33% 33.6%, rgba(255,255,255,.4) 33.6% 34.6%, transparent 34.6% 65.8%, rgba(60,35,10,.10) 66% 66.6%, rgba(255,255,255,.4) 66.6% 67.6%, transparent 67.6%);
+  }
+  .c-map > h2,.c-map > p,.c-map > .sign{position:relative; z-index:1;}
+  .c-map .tape{top:-14px; right:-18px; left:auto; --r:26deg;}
+  .c-map .trail{position:absolute; left:0; bottom:8px; width:100%; height:62px; color:var(--k-red); font-size:1em; opacity:.85; z-index:0;}
+  .c-map .trail path{fill:none; stroke:currentColor; stroke-width:2.2; stroke-dasharray:2 8; stroke-linecap:round;}
+  .c-map .trail .x{stroke-dasharray:none; stroke-width:3.4;}
+  .c-map p{margin-bottom:38px;}
+
+  .here{position:absolute; left:-4px; top:-56px; display:flex; align-items:flex-end; gap:2px; font-family:var(--k-marker); font-size:28px; color:#FFF6DD; text-shadow:1px 2px 0 rgba(8,38,22,.5); transform:rotate(-6deg); pointer-events:none;}
+  .here .doodle{width:62px; height:40px; color:#FFF6DD; stroke-width:3; transform:rotate(18deg) scaleX(-1);}
+
+  /* ---------- Choche's Wrapped ticket ---------- */
+  .ticket{
+    position:relative; display:flex; align-items:stretch; width:min(580px,100%); margin:60px auto 0;
+    color:#FFF6DD; text-decoration:none; transform:rotate(1.4deg); --paper-bg:#B8252B; transition:transform .25s ease;
+  }
+  .ticket:hover,.ticket:focus-visible{transform:rotate(0deg) translateY(-6px);}
+  .ticket .stub{flex:0 0 116px; display:grid; place-items:center; padding:20px 10px; border-right:3px dashed rgba(255,246,221,.7); font-size:62px; color:#FFE9A8;}
+  .ticket .stub .doodle{stroke-width:2.4;}
+  .ticket .body{padding:22px 24px 22px 26px; text-align:left;}
+  .ticket .type{font-family:var(--k-type); font-size:15px; color:#FFD9A8; margin:0 0 4px;}
+  .ticket h2{font-size:clamp(38px,7vw,52px); color:#FFF6DD; line-height:.98; margin-bottom:6px;}
+  .ticket p{margin:0; font-size:22px; color:#FFEFD0;}
+  .ticket .notch{position:absolute; left:104px; width:24px; height:24px; border-radius:50%; background:#2E6B4C; box-shadow:inset 2px 2px 4px rgba(8,38,22,.45);}
+  .ticket .notch.t{top:-12px;} .ticket .notch.b{bottom:-12px;}
+  .ticket .tape{top:-12px; right:36px; --r:7deg;}
+
+  /* ---------- Advent: a notebook page with taped-up doors ---------- */
+  .advent{width:min(780px,100%); margin:84px auto 0; padding:62px 34px 36px 76px; text-align:left; --paper-bg:#FFFDF6;}
+  .advent .spiral{position:absolute; top:10px; left:0; right:0; height:26px; z-index:1;
+    background:radial-gradient(circle at 12px 13px, #6D5232 0 5.5px, rgba(0,0,0,.25) 6.5px, transparent 7.5px) 0 0/46px 26px repeat-x;}
+  .advent h2{font-size:clamp(36px,6vw,50px);}
+  .advent .sub{margin:12px 0 4px; color:var(--k-ink); max-width:44ch;}
+  .cd-left{font-family:var(--k-marker); font-size:32px; color:var(--k-green); margin:6px 0 24px; transform:rotate(-1deg); transform-origin:left;}
+  .doors{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:26px 24px; perspective:900px;}
+  .door{position:relative; background:none; border:0; padding:0; margin:0; font:inherit; color:inherit; cursor:pointer; text-align:center;}
+  .door-box{position:relative; display:block; aspect-ratio:1/1;}
+  .door-back{
+    position:absolute; inset:0; display:grid; place-items:center; border-radius:3px;
+    background:var(--grain), #FFF4D4; box-shadow:inset 4px 4px 10px rgba(70,40,10,.4); color:var(--ic, #C0272D);
+  }
+  .door-back .doodle{width:62%; height:62%;}
+  .door-front{
+    position:absolute; inset:0; display:grid; place-items:center; transform-origin:0 50%; --paper-bg:#E2C48E;
+    transition:transform .6s cubic-bezier(.3,.7,.2,1);
+  }
+  .door.open .door-front{transform:rotateY(-122deg);}
+  .num{font-family:var(--k-marker); font-size:clamp(44px,8vw,62px); line-height:1; color:var(--k-red); transform:rotate(var(--nr,-4deg));}
+  .door-date{display:block; margin-top:8px; font-size:22px; line-height:1; color:var(--k-pencil);}
+  .door:nth-child(2n) .num{--nr:3deg;} .door:nth-child(3n) .num{--nr:-8deg;} .door:nth-child(5n) .num{--nr:6deg;}
+  .door:nth-child(odd){margin-top:6px;}
+  .door:hover:not(.locked) .door-box{transform:rotate(-1.5deg);}
+  .door-box{transition:transform .2s ease;}
+  .door.locked{cursor:not-allowed;}
+  .door.locked .door-front{--paper-bg:#B99A68;}
+  .door.locked .num{color:#6B5232;}
+  .door.locked .door-date{color:#6B5232;}
+  /* locked doors are taped shut with two crossing strips */
+  .door.locked .door-box::before,.door.locked .door-box::after,
+  .door.today .door-box::after{
+    content:""; position:absolute; z-index:5; height:24px; left:-9%; right:-9%; top:calc(50% - 12px);
+    background:var(--tp); filter:drop-shadow(0 1px 1px rgba(40,20,0,.35));
+    clip-path:polygon(0 0,2.5% 14%,0 28%,2.5% 42%,0 56%,2.5% 70%,0 84%,2.5% 100%,100% 100%,97.5% 84%,100% 70%,97.5% 56%,100% 42%,97.5% 28%,100% 14%,97.5% 0);
+  }
+  .door.locked .door-box::before{transform:rotate(31deg);}
+  .door.locked .door-box::after{transform:rotate(-31deg);}
+  .tp0{--tp:repeating-linear-gradient(135deg, rgba(192,39,45,.9) 0 7px, rgba(255,253,246,.92) 7px 14px);}
+  .tp1{--tp:radial-gradient(circle, rgba(255,255,255,.85) 2px, transparent 2.6px) 0 0/10px 10px, rgba(31,107,74,.9);}
+  .tp2{--tp:rgba(238,196,92,.9);}
+  /* today: one strip already peeling off */
+  .door.today .door-box::after{width:62%; left:auto; right:-14%; top:-3%; height:22px; transform:rotate(36deg);}
+  .door.today .door-date{font-family:var(--k-marker); font-size:28px; color:var(--k-red); transform:rotate(-3deg);}
+  .cd-status{min-height:34px; margin:20px 0 0; font-family:var(--k-marker); font-size:28px; color:var(--k-red); transform:rotate(-1deg);}
+  .door.shake{animation:shake .35s;}
+  @keyframes shake{25%{transform:translateX(-5px) rotate(-1deg);} 75%{transform:translateX(5px) rotate(1deg);}}
+
+  /* ---------- Little moments ---------- */
+  .moments{width:min(860px,100%); margin:84px auto 0; text-align:center;}
+  .moments h2{font-size:clamp(38px,6vw,52px); color:#FFF6DD; text-shadow:2px 3px 0 rgba(8,38,22,.5); transform:rotate(-1.5deg);}
+  .polaroids{display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:34px 24px; margin-top:34px;}
+  .pol{position:relative; margin:0; padding:10px 10px 40px; background:#fff; box-shadow:2px 8px 12px rgba(50,28,5,.4); transform:rotate(var(--t,0deg));}
+  .pol img{display:block; width:100%; aspect-ratio:1/1; object-fit:cover; background:#ddd;}
+  .pol .tape{top:-14px; left:calc(50% - 48px); --r:-3deg;}
+  .pol figcaption{position:absolute; left:0; right:0; bottom:8px; font-size:22px; color:var(--k-ink); transform:rotate(-1deg);}
+
+  .footer-note{margin:80px 0 0; font-family:var(--k-marker); font-size:36px; color:#FFF6DD; text-shadow:2px 3px 0 rgba(8,38,22,.5); text-align:center; transform:rotate(-1.5deg);}
+  .footer-note .doodle{color:var(--k-red); font-size:1em; vertical-align:-6px; stroke-width:3;}
+  .footer-note .holly{color:var(--k-green-d);}
+
+  /* ---------- Letter that opens from a door ---------- */
+  .xm{position:fixed; inset:0; z-index:30; display:none; place-items:center; padding:34px 22px 22px; background:rgba(40,22,5,.72); overflow:auto;}
+  .xm.show{display:grid;}
+  .xm-card{position:relative; width:min(480px,100%); padding:56px 30px 34px 72px; --paper-bg:#FFFDF6; animation:rise .4s ease both; filter:none;}
+  .xm-card::before{filter:url(#rough) drop-shadow(0 14px 22px rgba(0,0,0,.5));}
+  .xm-card .tape{top:-12px; left:calc(50% - 48px); --r:2deg;}
+  .xm-card .big{position:absolute; right:22px; top:14px; font-size:64px; color:var(--k-red); transform:rotate(10deg);}
+  .xm-day{font-family:var(--k-marker); font-size:28px; color:var(--k-green); margin:0 0 2px; transform:rotate(-1.5deg); transform-origin:left;}
+  .xm-title{font-size:40px; margin:0 0 14px; color:var(--k-red); padding-right:70px;}
+  .xm-text{font-size:25px; line-height:34px; margin:0 0 24px; color:var(--k-ink);}
+  @keyframes rise{from{opacity:0; transform:translateY(16px) rotate(-1.5deg);} to{opacity:1; transform:rotate(-.4deg);}}
+
+  @media (max-width:900px){
+    .sticky{position:relative; right:auto; top:auto; display:block; width:176px; margin:16px auto 0; transform:rotate(3deg);}
+    .here{display:none;}
+    .projects{flex-direction:column; align-items:center; gap:34px;}
+  }
+  @media (max-width:640px){
+    .doors{grid-template-columns:repeat(2, minmax(0,1fr)); max-width:340px; gap:26px 22px;}
+    .advent{padding:60px 18px 28px 58px;}
+    .moments,.advent{margin-top:64px;}
+    .title{padding:16px 24px 20px;}
+    .ticket .stub{flex-basis:86px; font-size:46px;}
+    .ticket .notch{left:74px;}
+    .xm-card{padding:54px 22px 28px 60px;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .card,.ticket,.door-front,.door-box{transition:none;} .xm-card,.door.shake{animation:none;}
+  }
+</style>
 </head>
 <body>
 <main class="page">
 
-  <p class="eyebrow">&#10022; Merry Christmas &#10022;</p>
-  <div class="bouquet-wrap">
-  <svg class="pt l poinsettia" viewBox="-60 -60 120 120" aria-hidden="true"><use href="#poinsettia" width="120" height="120" x="-60" y="-60"/></svg>
-  <svg class="pt r poinsettia" viewBox="-60 -60 120 120" aria-hidden="true"><use href="#poinsettia" width="120" height="120" x="-60" y="-60"/></svg>
-  <svg class="bouquet" viewBox="0 0 400 320" role="img" aria-label="A lily in bloom between two buds">
-    <g class="bud-l">
-      <use href="#lily-bud" width="96" height="185" transform="translate(200 312) rotate(-34) translate(-48 -183)"/>
-    </g>
-    <g class="bud-r">
-      <use href="#lily-bud" width="96" height="185" transform="translate(200 312) rotate(34) translate(-48 -183)"/>
-    </g>
-    <path class="l-stem" d="M200 168 C207 214 193 266 200 314"/>
-    <path class="l-leaf" d="M200 258 C170 254 150 238 144 214 C168 222 190 238 200 258Z"/>
-    <g class="bloom">
-      <use href="#lily-open" x="106" y="0" width="188" height="188"/>
-    </g>
-  </svg>
-  </div>
+  <header class="top">
+    <div class="title paper">
+      <i class="tape t-red"></i><i class="tape t-green b"></i>
+      <h1>Cheanelle's Little Archives</h1>
+    </div>
+        <button class="dymo" id="install-btn" type="button" hidden>Install as an app</button>
+    <p class="install-note" id="install-note" hidden></p>
+  </header>
 
-  <h1> cheanelle's web-things archive!!</h1>
-  <p class="sub">Click the website and it will take you there:</p>
-  <button class="install" id="install-btn" type="button" hidden>&#128242; Install as an app</button>
-  <p class="install-note" id="install-note" hidden></p>
+  <nav class="projects" aria-label="Projects">
 
-  <nav class="plates" aria-label="Projects">
-
-    <a class="plate" href="sol-and-chippy/">
-      <div class="art">
-        <svg viewBox="0 0 84 162" aria-hidden="true"><use href="#lily-bud" width="84" height="162"/></svg>
-      </div>
+    <a class="card c-game paper lined" href="sol-and-chippy/">
+      <i class="tape t-red"></i>
+      <svg class="doodle paw" viewBox="0 0 64 64" aria-hidden="true"><use href="#d-paw"/></svg>
       <h2>Adventures of Sol and Chippy</h2>
-      <p>Download the game here!!</p>
-      <span class="state">GOODLUCK :))</span>
+      <p>Download the game</p>
     </a>
 
-    <a class="plate" href="soi-message-board/">
-      <div class="art wide">
-        <svg viewBox="0 0 176 176" aria-hidden="true"><use href="#lily-open" width="176" height="176"/></svg>
-      </div>
+    <a class="card c-mail paper" href="soi-message-board/">
+      <span class="stamp" aria-hidden="true"><i><svg class="doodle" viewBox="0 0 64 64" style="width:30px;height:30px"><use href="#d-heart"/></svg></i></span>
       <h2>Soi's Message Board</h2>
-      <p>My old message board</p>
-      <span class="state">Enjoy Reading!</span>
+      <div class="lines"><p style="margin-top:8px">My old message board</p></div>
     </a>
 
-    <a class="plate sketch" href="map-of-meanings/">
-      <div class="art wide">
-        <svg viewBox="0 0 176 176" aria-hidden="true"><use href="#lily-open" width="176" height="176"/></svg>
-      </div>
+    <a class="card c-map paper" href="map-of-meanings/">
+      <i class="tape t-green"></i>
+      <svg class="trail" viewBox="0 0 290 62" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M14 46 C50 14 78 58 118 34 S190 8 226 40"/>
+        <path class="x" d="M232 30 L250 50 M250 30 L232 52"/>
+      </svg>
       <h2>Map of You</h2>
-      <p>I solemnly swear that...</p>
-      <span class="state">I love you <3 </span>
+      <p>A map of you</p>
     </a>
-
   </nav>
 
-  <section class="countdown" aria-labelledby="cd-title">
-    <h2 id="cd-title">Eight days to Christmas</h2>
-    <p class="sub">One little envelope opens every day. Come back tomorrow for the next one.</p>
-    <p class="cd-left" id="cd-left"></p>
-    <div class="envelopes" id="envelopes"></div>
-    <p class="cd-status" id="cd-status" aria-live="polite"></p>
+  <a class="ticket paper" href="wrapped/">
+    <i class="tape t-gold"></i>
+    <i class="notch t"></i><i class="notch b"></i>
+    <span class="stub"><svg class="doodle" viewBox="0 0 64 64" aria-hidden="true"><use href="#d-star"/></svg></span>
+    <span class="body">
+      <h2>Choche's Wrapped</h2>
+      <p>Our year together</p>
+    </span>
+  </a>
+
+
+  <section class="moments" id="moments" hidden aria-labelledby="mo-title">
+    <h2 id="mo-title">Little moments</h2>
+    <div class="polaroids" id="polaroids"></div>
   </section>
 
-  <div class="xm" id="xm" role="dialog" aria-modal="true" aria-labelledby="xm-title">
-    <div class="xm-card">
-      <p class="xm-day" id="xm-day"></p>
-      <h3 id="xm-title"></h3>
-      <p id="xm-text"></p>
-      <button class="xm-close" id="xm-close" type="button">Fold it away</button>
-    </div>
-  </div>
 
-  <div class="footer">
-    <div class="rule" aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 C8 8 8 14 12 20 C16 14 16 8 12 3Z"/><path d="M12 20 C8 17 5 13 4 9 C8 10 11 13 12 20Z"/><path d="M12 20 C16 17 19 13 20 9 C16 10 13 13 12 20Z"/></svg>
-    </div>
-  </div>
 
 </main>
+
+<script>
+(function(){
+  /* Little moments: photos from bg/photo01.jpg to photo06.jpg. Hidden until at least one loads.
+     Add a caption for a photo by writing it in CAPTIONS (photo number : words). */
+  var CAPTIONS = {};
+  var wrap = document.getElementById('polaroids'), section = document.getElementById('moments');
+  var tilts = [-3.5, 2.5, -1.5, 3.2, -2.6, 1.6];
+  for (var k = 1; k <= 6; k++) (function(k){
+    var img = new Image();
+    img.alt = 'A photo of us';
+    img.decoding = 'async';
+    img.onload = function(){
+      var f = document.createElement('figure'); f.className = 'pol';
+      f.style.setProperty('--t', tilts[k - 1] + 'deg'); f.style.order = k;
+      f.innerHTML = '<i class="tape ' + (k % 2 ? 't-green' : 't-red') + '"></i>';
+      f.appendChild(img);
+      if (CAPTIONS[k]) { var c = document.createElement('figcaption'); c.textContent = CAPTIONS[k]; f.appendChild(c); }
+      wrap.appendChild(f); section.hidden = false;
+    };
+    img.src = 'bg/photo' + (k < 10 ? '0' : '') + k + '.jpg';
+  })(k);
+})();
+</script>
 <script>
 /* Install button */
 (function(){
   var btn = document.getElementById('install-btn');
   var note = document.getElementById('install-note');
   var standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone;
-  if (standalone) return;                       // already running as an app
+  if (standalone) return;
   var ua = navigator.userAgent || '';
   var ios = /iphone|ipad|ipod/i.test(ua);
   var deferred = null;
   btn.hidden = false;
-
   window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); deferred = e; });
   window.addEventListener('appinstalled', function(){ btn.hidden = true; note.hidden = true; deferred = null; });
-
   btn.addEventListener('click', function(){
-    if (deferred) {
-      deferred.prompt();
-      deferred.userChoice.then(function(){ deferred = null; });
-      return;
-    }
+    if (deferred) { deferred.prompt(); deferred.userChoice.then(function(){ deferred = null; }); return; }
     note.hidden = false;
-    if (ios) {
-      note.textContent = 'On iPhone: open this page in Safari, tap the Share button, then tap "Add to Home Screen".';
-    } else if (/FBAN|FBAV|Messenger|Instagram|Line\/|wv\)/i.test(ua)) {
-      note.textContent = 'This looks like an in-app browser. Copy the link and open it in Chrome, then tap this button again.';
-    } else {
-      note.textContent = 'Tap the \u22EE menu at the top right of Chrome, then tap "Install app" or "Add to Home screen". If you just opened the page, wait a few seconds and try again.';
-    }
+    if (ios) note.textContent = 'On iPhone: open this page in Safari, tap the Share button, then tap "Add to Home Screen".';
+    else if (/FBAN|FBAV|Messenger|Instagram|Line\/|wv\)/i.test(ua)) note.textContent = 'This looks like an in-app browser. Copy the link and open it in Chrome, then tap this button again.';
+    else note.textContent = 'Tap the \u22EE menu at the top right of Chrome, then tap "Install app" or "Add to Home screen". If you just opened the page, wait a few seconds and try again.';
   });
 })();
 </script>
 <script src="christmas.js"></script>
-<script>
-/* ======== EDIT THESE: one note per day, Dec 18 to Dec 25. ========
-   Change the words between the quotes, then push to GitHub. Don't remove the quotes or commas. */
-var FIRST_DAY = 18; // the first envelope opens on Dec 18
-var NOTES = [
-  { title: "It begins",          text: "Hi mahal ko! From today until Christmas, a little envelope opens for you every day. Day 1 is just a hello: you make this season feel warmer for me. I love you." },
-  { title: "A little wish",      text: "My wish list this year is short: more laughs with you, more quiet moments, and more of your smile. That's already everything I want." },
-  { title: "Take a tiny break",  text: "Take a break today. Drink something warm, play a Christmas song you like, and tell me about it later. I want to hear everything." },
-  { title: "The brightest thing", text: "Christmas lights are pretty, but you're still the brightest thing around. Okay that was cheesy, pero totoo." },
-  { title: "A promise",          text: "I promise to keep being kind to you, to keep listening, and to keep choosing you every season, not just this one." },
-  { title: "Almost there",       text: "Two more sleeps! Whatever happens this Christmas, I hope you feel loved, rested and so cared for." },
-  { title: "Christmas Eve",      text: "Tonight, wherever you are, I'm thinking of you. Make a wish when you see the first star. I already know what mine is." },
-  { title: "Merry Christmas",    text: "Merry Christmas, my love! Thank you for being my favorite person, my safe place and the best part of my year. I love you, always." }
-];
-/* ================================================================= */
-
-(function(){
-  var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-  var now = new Date();
-  var preview = /[?&]unlock=all\b/.test(location.search); // add ?unlock=all to the link to preview every envelope
-  var year = now.getFullYear();
-  var read = {};
-  try { read = JSON.parse(localStorage.getItem('xmas-read') || '{}'); } catch (e) {}
-  function save(){ try { localStorage.setItem('xmas-read', JSON.stringify(read)); } catch (e) {} }
-
-  var box = document.getElementById('envelopes');
-  var status = document.getElementById('cd-status');
-  var modal = document.getElementById('xm');
-  document.body.appendChild(modal); // keep it above the snow
-  var lastFocus = null;
-
-  function startOf(d){ return new Date(year, 11, d); }
-  var today0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  var xmas = new Date(year, 11, 25);
-  var left = Math.round((xmas - today0) / 86400000);
-  document.getElementById('cd-left').textContent =
-    left > 1 ? left + ' sleeps until Christmas' :
-    left === 1 ? 'One more sleep!' :
-    left === 0 ? 'Merry Christmas!' : 'See you next Christmas';
-
-  NOTES.forEach(function(n, i){
-    var day = FIRST_DAY + i;
-    var unlock = startOf(day);
-    var isOpen = preview || today0 >= unlock;
-    var isToday = !preview && today0.getTime() === unlock.getTime();
-    var b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'env' + (isOpen ? '' : ' locked') + (isToday ? ' today' : '') + (read[day] ? ' read' : '') + (i === NOTES.length - 1 ? ' big' : '');
-    var label = 'Dec ' + day;
-    b.setAttribute('aria-label', isOpen ? 'Open the envelope for ' + label : label + ', not open yet');
-    b.innerHTML =
-      '<svg viewBox="0 0 120 86" aria-hidden="true">' +
-        '<rect class="e-body" x="3" y="8" width="114" height="74" rx="4"/>' +
-        '<path class="e-flap" d="M3 12 L60 52 L117 12 L117 8 Q117 8 113 8 L7 8 Q3 8 3 12Z"/>' +
-        '<path class="e-flap" d="M3 80 L48 42 M117 80 L72 42" fill="none"/>' +
-        '<circle class="e-seal" cx="60" cy="50" r="14"/>' +
-        '<text class="e-num" x="60" y="50">' + (i + 1) + '</text>' +
-      '</svg><span class="e-date">' + (isToday ? 'Open me! &middot; ' : '') + label + '</span>';
-    b.addEventListener('click', function(){
-      if (!isOpen) {
-        b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake');
-        status.textContent = 'Not yet! This one opens on ' + MONTHS[11] + ' ' + day + '.';
-        return;
-      }
-      status.textContent = '';
-      lastFocus = b;
-      document.getElementById('xm-day').textContent = 'Day ' + (i + 1) + ' \u00b7 Dec ' + day;
-      document.getElementById('xm-title').textContent = n.title;
-      document.getElementById('xm-text').textContent = n.text;
-      modal.classList.add('show');
-      document.getElementById('xm-close').focus();
-      read[day] = 1; save(); b.classList.add('read');
-    });
-    box.appendChild(b);
-  });
-
-  function close(){ modal.classList.remove('show'); if (lastFocus) lastFocus.focus(); }
-  document.getElementById('xm-close').addEventListener('click', close);
-  modal.addEventListener('click', function(e){ if (e.target === modal) close(); });
-  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') close(); });
-})();
-</script>
-<script src="shared.js"></script>
 <script>if("serviceWorker" in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});</script>
 </body>
 </html>

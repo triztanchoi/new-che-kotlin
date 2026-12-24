@@ -610,15 +610,14 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="../icons/icon-192.png">
+<link rel="stylesheet" href="../map-xmas.css" />
 </head>
   <body>
     <section class="gate" id="gate">
       <div class="gate-card">
-        <div class="mini-title">The Marauder's Map? · Nope, it's YOURS!</div>
         <div class="keyhole">✧ ⚿ ✧</div>
         <h1>My map of<br /><em>Cheanelle</em></h1>
         <p>This map reveals the pathway to my discovery of you.</p>
-        <p><i>Speak the words, and the map shall reveal itself.</i></p>
         <form id="passwordForm">
           <div class="password-row">
             <input
@@ -633,14 +632,12 @@
           </div>
           <p class="error" id="error" aria-live="polite"></p>
         </form>
-        <p class="hint">Only the one who knows the words may enter</p>
         <a class="hub-link" href="../">Back to the hub</a>
       </div>
     </section>
 
     <main class="map" id="mapApp">
       <header class="map-header">
-        <div class="top">Welcome reader · Discover the pathways</div>
         <h1>My Map of You</h1>
         <p>
           Every reason and purpose, leads to another reason why I adore you.
@@ -822,9 +819,7 @@
         </aside>
       </div>
       <footer class="map-footer">
-        <span>♥</span> &nbsp; I solemnly swear that I love you &nbsp;
-        <span>♥</span>
-        <br /><a class="hub-link" href="../">Back to the hub</a>
+        <a class="hub-link" href="../">Back to the hub</a>
       </footer>
     </main>
 
@@ -844,7 +839,7 @@
         </button>
       </div>
     </div>
-    <script data-snow="#fff7e3" src="../christmas.js"></script>
+    <script src="../christmas.js"></script>
     <script>
       const correctPassword = "i solemnly swear that i love you";
       const form = document.getElementById("passwordForm");
@@ -891,7 +886,7 @@
       ];
       notes.push([
         "Christmas with You",
-        "Christmas is warmer with you in it. I don't need anything fancy, just you, a little time together, and your smile. Merry Christmas, mahal ko. I love you. ❄",
+        "To the greatest gift of my life, I hope you know how much you really mean to me, and how important your presence is in my life. No presents will ever compare to the happiness, excitement, care, and comfort, of you being in my life.",
       ]);
       const modal = document.getElementById("modal");
       document.querySelectorAll(".marker").forEach((marker) =>

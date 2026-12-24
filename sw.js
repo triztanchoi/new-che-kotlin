@@ -1,15 +1,16 @@
 /* Offline support for the archive.
    To publish an update: change your files, bump VERSION below, push.
    The next time someone opens the app online, they get the new version. */
-const VERSION = 'v3';
+const VERSION = 'v10';
 const CORE_CACHE = 'archive-core-' + VERSION;
 const MEDIA_CACHE = 'archive-media-v1'; // kept across versions so big files aren't re-downloaded
 
 const CORE = [
-  './', 'index.html', 'shared.css', 'shared.js', 'christmas.css', 'christmas.js', 'manifest.json',
+  './', 'index.html', 'shared.css', 'christmas.css', 'christmas.js', 'soi-xmas.css', 'map-xmas.css', 'manifest.json',
   'icons/icon-192.png', 'icons/icon-512.png',
   'sol-and-chippy/', 'sol-and-chippy/index.html',
   'soi-message-board/', 'soi-message-board/index.html',
+  'wrapped/', 'wrapped/index.html', 'wrapped/wrapped.js',
   'map-of-meanings/', 'map-of-meanings/index.html',
   // libraries and fonts the pages load from other sites
   'https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js'
@@ -21,7 +22,8 @@ const MEDIA = [
   ...['sad', 'stressed', 'anxious', 'mad', 'confused', 'happy'].map(n => 'soi-message-board/audio/' + n + '.mp3'),
   ...['Akim','Catpit_Bahay','Louie','Maki','Mister_ipis','Niamh','chippy','good_mingming','handsome_cat','lagi','manga_and_spidey','solandchippy'].map(n => 'soi-message-board/game/' + n + '.jpg'),
   ...['1st','2nd','3rd','4th','5th','6th','7th','8th','9th','10th','11th','12th'].map(n => 'soi-message-board/photos/' + n + '.png'),
-  'soi-message-board/photos/13th.jpg'
+  ...['13th','14th','15th','16th','17th'].map(n => 'soi-message-board/photos/' + n + '.jpg'),
+  'wrapped/fade-into-you.mp3'
 ];
 
 self.addEventListener('install', e => {
