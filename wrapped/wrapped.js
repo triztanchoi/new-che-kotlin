@@ -16,7 +16,7 @@ var SLIDES = [
   { type: "cover", title: "Choche's Wrapped", sub: "Our " + WRAPPED_YEAR, hint: "Tap to start", icon: "star", theme: "red" },
 
   { type: "big", kicker: "This year we went on", number: "15", unit: "dates",
-    text: "Binilang ko yung mga kumain tayo sa labas, where nag-plan tayo at nag-isip kung saan pupunta. Excluded yung iba, like bday, kasi iba yun XD. Tell me if may na-forget ako!",
+    text: "I don't know kung ano ba definition ng date e, pero binilang ko yung mga kumain tayo sa labas, where nag-plan tayo at nag-isip kung saan pupuntaaa. Excluded yung iba na kita natin (like swimming, bday celeb), kasi iba yun XD. Tell me if may na-forget ako!",
     more: { label: "See the list of dates", title: "The dates", items: [
       "Field Trip",
       "Double-date with Aldrin and Iya",
@@ -37,7 +37,7 @@ var SLIDES = [
     icon: "heart", theme: "yellow" },
 
   { type: "big", kicker: "Together we watched", number: "30", unit: "movies",
-    text: "Not exactly sure if it's right, but I hope my calculation and memories are correct. Kasama dito yung online.",
+    text: "Not exactly sure if it's right, but I hope my calculation and memories are correct! Kasama dito yung online hehehe.",
     more: { label: "See the movies", title: "Movies we watched", items: [
       "Super Mario Galaxy",
       "BND (Spider-Man: Brand New Day)",
@@ -73,7 +73,7 @@ var SLIDES = [
     icon: "gift", theme: "lined" },
 
   { type: "big", kicker: "I went to Batangas for you", number: "5", unit: "times",
-    text: "And most of them, you definitely got pissed kasi naligaw ako or may stupid actions na ginawa ko (HUHU sorry ulit).",
+    text: "And most of them, you definitely got pissed kasi naligaw ako or may stupid actions na ginawa ko (HUHU sorry ulit T-T).",
     more: { label: "See the trips", title: "My trips to Batangas", items: [
       "Your enrollment",
       "Your vaccination",
@@ -97,10 +97,10 @@ var SLIDES = [
       { main: "Fade Into You, Mazzy Star" }
     ], audio: "fade-into-you.mp3", icon: "note", theme: "green" },
 
-  { type: "list", title: "And the award goes to",
+  { type: "list", title: "And the Clingiest Couple Award goes to",
     items: [
-      { main: "The clingiest couple ever", sub: "Che and Cho, no competition" }
+      { main: "CHOCHE", sub: "For sure tayo yun, di natin kaya wala physical touch e" }
     ], icon: "heart", theme: "yellow" },
 
-  { type: "end", title: "Here's to " + (WRAPPED_YEAR + 1), text: "More dates, more movies, and more of your smile.", sign: "Merry Christmas, Choche", icon: "tree", theme: "red" }
+  { type: "end", title: "Here's to " + (WRAPPED_YEAR + 1), text: "More dates, more movies, and more of your smile.", sign: "Merry Christmas, my Cheanellieee, mahal na mahal kitaaaa", icon: "tree", theme: "red" }
 ];
