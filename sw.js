@@ -1,7 +1,7 @@
 /* Offline support for the archive.
    To publish an update: change your files, bump VERSION below, push.
    The next time someone opens the app online, they get the new version. */
-const VERSION = 'v10';
+const VERSION = 'v11';
 const CORE_CACHE = 'archive-core-' + VERSION;
 const MEDIA_CACHE = 'archive-media-v1'; // kept across versions so big files aren't re-downloaded
 
@@ -18,7 +18,6 @@ const CORE = [
 
 // Pictures and music. Anything missing is skipped, so add files whenever you like.
 const MEDIA = [
-  ...Array.from({ length: 13 }, (_, i) => 'bg/photo' + String(i + 1).padStart(2, '0') + '.jpg'),
   ...['sad', 'stressed', 'anxious', 'mad', 'confused', 'happy'].map(n => 'soi-message-board/audio/' + n + '.mp3'),
   ...['Akim','Catpit_Bahay','Louie','Maki','Mister_ipis','Niamh','chippy','good_mingming','handsome_cat','lagi','manga_and_spidey','solandchippy'].map(n => 'soi-message-board/game/' + n + '.jpg'),
   ...['1st','2nd','3rd','4th','5th','6th','7th','8th','9th','10th','11th','12th'].map(n => 'soi-message-board/photos/' + n + '.png'),
